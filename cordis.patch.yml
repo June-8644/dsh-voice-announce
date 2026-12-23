@@ -1,0 +1,29 @@
+# Bundle patch for `dsh-voice-announce`.
+#
+# Install EITHER as a bundle (add "dsh-voice-announce" to the profile's
+# `dsh.profile.bundles`, which applies this patch), OR by inserting an
+# equivalent row into the profile's own `cordis.patch.yml`. Do not do both:
+# two rows with the same id are a composition error.
+- insert:
+    - id: voice-announce
+      name: "dsh-voice-announce"
+      config:
+        enabled: true
+        voice: zh-CN-XiaoxiaoNeural
+        onDone: true
+        onInterrupted: true
+        onError: true
+        onApproval: true
+        onQuestion: true
+        preview: false
+        onlyRootSessions: true
+        announceOnLoad: false
+        repeatDone: 3
+        repeatAttention: 3
+        reminderIntervalMin: 10
+        reminderRepeat: 3
+        maxReminders: 0
+        nagOnInterrupted: true
+        nagOnError: true
+        quietFromHour: 21
+        quietToHour: 9

@@ -1,0 +1,9 @@
+# 本地生成的原图 / 备份，不进仓库也不进 npm 包
+sprite-actions/
+sprite-actions (1)/
+sprite-actions (2)/
+jimeng-*.png
+
+# 运行时文件
+*.log
+node_modules/

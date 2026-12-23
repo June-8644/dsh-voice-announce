@@ -1,0 +1,54 @@
+{
+  "name": "dsh-voice-announce",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness voice announcements over Microsoft Edge TTS: a short spoken phrase when an agent finishes, fails, is interrupted, or waits for approval or an answer; repeated, reminded until handled, and silent from 21:00 to 09:00.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "sprites/closing_eyes.gif",
+    "sprites/curled_up_sleeping.gif",
+    "sprites/jumping_up_happily_with_cheering_fins.gif",
+    "sprites/raising_a_fin_into_a_guarded_alert_stance.gif",
+    "sprites/talking.gif"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "tts",
+    "edge-tts",
+    "voice",
+    "announce",
+    "notification"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "author": "dsh-voice-announce contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_GITHUB_USER/dsh-voice-announce.git"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USER/dsh-voice-announce#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USER/dsh-voice-announce/issues"
+  }
+}
