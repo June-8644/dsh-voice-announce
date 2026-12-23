@@ -59,14 +59,40 @@ dsh plugin --profile web add dsh-voice-announce
 dsh plugin --profile web add dsh-voice-announce@0.1.0
 ```
 
-装完打开 DSH 的「插件」页，在插件市场里搜索 `dsh-voice-announce` 点安装即可。听到
-"语音播报已就绪"说明加载成功。
+**从 GitHub 直接安装（还没有 npm 包时）**
+
+```sh
+dsh plugin --profile web add github:June-8644/dsh-voice-announce
+```
+
+装完打开 DSH 的「插件」页，在插件市场里搜索 `dsh-voice-announce` 点安装即可，或者用上面的命令行。
+听到"语音播报已就绪"说明加载成功。
+
+**手动安装（任意 profile，离线 / 开发）**
+
+1. 把整个包目录复制到 `<profile>/plugins/dsh-voice-announce`；
+2. 在 `<profile>/node_modules/` 下建一个 `dsh-voice-announce` 目录联接指向它；
+3. 在 profile 的 `cordis.patch.yml` 末尾追加：
+
+```yaml
+- insert:
+    - id: voice-announce
+      name: "dsh-voice-announce"
+      config:
+        enabled: true
+        voice: zh-CN-XiaoxiaoNeural
+        repeatDone: 3
+        repeatAttention: 3
+        reminderIntervalMin: 10
+        quietFromHour: 21
+        quietToHour: 9
+```
 
 > 网络与权限：插件用微软 Edge TTS 在线合成，会把**要说的那句短文本**发到
 > `api.msedgeservices.com`（不发送其他内容）；播放时 Windows 上会调 `powershell.exe`
 > 的 `winmm` MCI 接口（每次播报一个短进程），macOS 用 `afplay`、Linux 用 `ffplay`。
 
-**本地安装（开发 / 离线）**
+**（原工作区里的开发安装脚本）**
 
 插件源码在本仓库的 `plugins/dsh-voice-announce`，安装脚本把它链接进 DSH profile 并写入配置：
 
