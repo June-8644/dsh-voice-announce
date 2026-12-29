@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "dsh-voice-announce",
   "version": "0.1.0",
   "description": "DeepSeek Harness voice announcements over Microsoft Edge TTS: a short spoken phrase when an agent finishes, fails, is interrupted, or waits for approval or an answer; repeated, reminded until handled, and silent from 21:00 to 09:00.",
